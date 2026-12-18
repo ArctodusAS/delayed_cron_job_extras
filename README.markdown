@@ -17,6 +17,15 @@ add_column :delayed_jobs, :last_run_took, :float
 add_column :delayed_jobs, :last_run_mem_mb, :float
 ```
 
+## Log worker memory after each job
+
+Register this plugin in the Delayed Job initializer:
+
+```ruby
+Delayed::Worker.plugins << Delayed::Plugins::JobMemoryLogging
+```
+
+On Linux, the worker log gets a `DelayedJobMemoryLogging:` line with the job class, Delayed Job ID, and worker RSS in MiB after each attempt. The worker prefix includes its PID.
 
 ## Keep jobs in sync:  
 
